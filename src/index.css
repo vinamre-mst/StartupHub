@@ -1,0 +1,466 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #2563eb;
+  --secondary: #9333ea;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* =============================
+   LIGHT MODE (DEFAULT)
+   ============================= */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f9fafb;
+  color: #111827;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =============================
+   DARK MODE - GLOBAL OVERRIDES
+   ============================= */
+
+html.dark body {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+/* Sections & Containers */
+html.dark section,
+html.dark main {
+  background: transparent;
+}
+
+/* Gradient light sections → dark equivalents */
+html.dark .bg-gradient-to-b,
+html.dark .bg-gradient-to-br {
+  --tw-gradient-stops: initial;
+}
+
+/* Hardcoded white/gray backgrounds */
+html.dark .bg-white {
+  background-color: #1e293b !important;
+}
+html.dark .bg-white\/80,
+html.dark .bg-white\/70 {
+  background-color: rgba(30, 41, 59, 0.9) !important;
+}
+html.dark .bg-gray-100 {
+  background-color: #1e293b !important;
+}
+html.dark .bg-gray-50 {
+  background-color: #0f172a !important;
+}
+html.dark .bg-slate-50 {
+  background-color: #0f172a !important;
+}
+html.dark .bg-blue-50 {
+  background-color: rgba(30, 58, 138, 0.2) !important;
+}
+html.dark .bg-purple-50 {
+  background-color: rgba(76, 29, 149, 0.2) !important;
+}
+html.dark .bg-green-50 {
+  background-color: rgba(6, 78, 59, 0.2) !important;
+}
+html.dark .bg-blue-100 {
+  background-color: rgba(30, 64, 175, 0.25) !important;
+}
+html.dark .bg-purple-100 {
+  background-color: rgba(88, 28, 135, 0.25) !important;
+}
+html.dark .bg-gray-100 {
+  background-color: #334155 !important;
+}
+
+/* Text colors */
+html.dark .text-gray-900 {
+  color: #f1f5f9 !important;
+}
+html.dark .text-gray-800 {
+  color: #e2e8f0 !important;
+}
+html.dark .text-gray-700 {
+  color: #cbd5e1 !important;
+}
+html.dark .text-gray-600 {
+  color: #94a3b8 !important;
+}
+html.dark .text-gray-500 {
+  color: #64748b !important;
+}
+html.dark .text-gray-400 {
+  color: #475569 !important;
+}
+
+/* Borders */
+html.dark .border-gray-100 {
+  border-color: #334155 !important;
+}
+html.dark .border-gray-200 {
+  border-color: #334155 !important;
+}
+html.dark .border-white {
+  border-color: #334155 !important;
+}
+html.dark .border {
+  border-color: #334155 !important;
+}
+html.dark .border-t {
+  border-color: #334155 !important;
+}
+
+/* Cards */
+html.dark .shadow-md,
+html.dark .shadow-lg,
+html.dark .shadow-2xl {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Dashboard specific */
+html.dark .bg-gradient-to-b.from-white,
+html.dark .bg-gradient-to-br.from-blue-50 {
+  background: #0f172a !important;
+}
+
+/* Section backgrounds with light gradients */
+html.dark section.bg-gradient-to-b,
+html.dark section.bg-gradient-to-br {
+  background: linear-gradient(to bottom, #0f172a, #1e293b) !important;
+}
+
+/* Input and form fields */
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #1e293b !important;
+  border-color: #475569 !important;
+  color: #f1f5f9 !important;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b !important;
+}
+html.dark select option {
+  background-color: #1e293b;
+  color: #f1f5f9;
+}
+
+/* Backdrop blur containers */
+html.dark .backdrop-blur-lg,
+html.dark .backdrop-blur-xl {
+  background-color: rgba(30, 41, 59, 0.9) !important;
+}
+
+/* Feature / How It Works / Testimonial Cards */
+html.dark .group.bg-white\/80,
+html.dark [class*="bg-white/80"],
+html.dark [class*="bg-white/70"] {
+  background-color: rgba(30, 41, 59, 0.95) !important;
+  border-color: #334155 !important;
+}
+
+/* Skill tags */
+html.dark .bg-gray-100.px-4 {
+  background-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+/* Category badge */
+html.dark .bg-blue-100.text-blue-700 {
+  background-color: rgba(30, 64, 175, 0.3) !important;
+  color: #93c5fd !important;
+}
+
+/* Blue tinted hero badge */
+html.dark .bg-blue-100.text-blue-700.px-4 {
+  background-color: rgba(30, 64, 175, 0.2) !important;
+  color: #93c5fd !important;
+}
+
+/* Dashboard page bg */
+html.dark .bg-gray-100.p-8 {
+  background: #0f172a !important;
+}
+
+/* Startup Journey box */
+html.dark .bg-white.rounded-3xl {
+  background: #1e293b !important;
+}
+
+/* =============================
+   ANIMATIONS
+   ============================= */
+.card-hover {
+  transition: all 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.12);
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #2563eb, #9333ea);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.fade-in {
+  animation: fade 0.5s ease-in-out;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =============================
+   SCROLLBAR
+   ============================= */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #2563eb;
+  border-radius: 10px;
+}
+html.dark ::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+
+
+
+
+*{
+
+  box-sizing:border-box;
+
+}
+
+
+
+
+html{
+
+  scroll-behavior:smooth;
+
+}
+
+
+
+
+body{
+
+  margin:0;
+
+  min-height:100vh;
+
+  background:#f9fafb;
+
+  color:#111827;
+
+  transition: background-color 0.3s, color 0.3s;
+
+}
+
+html.dark body {
+  background: #111827;
+  color: #f9fafb;
+}
+
+html.dark .bg-white {
+  background-color: #1f2937 !important;
+}
+html.dark .text-gray-700 {
+  color: #d1d5db !important;
+}
+
+
+
+
+#root{
+
+  min-height:100vh;
+
+  display:flex;
+
+  flex-direction:column;
+
+  width:100%;
+
+}
+
+
+
+
+a{
+
+  text-decoration:none;
+
+}
+
+
+
+
+button{
+
+  cursor:pointer;
+
+}
+
+
+
+
+/* Card hover animation */
+
+.card-hover{
+
+  transition:all .3s ease;
+
+}
+
+
+
+
+.card-hover:hover{
+
+  transform:translateY(-8px);
+
+  box-shadow:
+  0 20px 30px rgba(0,0,0,0.12);
+
+}
+
+
+
+
+
+/* Gradient Text */
+
+.gradient-text{
+
+
+  background:linear-gradient(
+
+  90deg,
+
+  #2563eb,
+
+  #9333ea
+
+  );
+
+
+  -webkit-background-clip:text;
+
+  background-clip:text;
+
+
+  -webkit-text-fill-color:transparent;
+
+  color:transparent;
+
+
+}
+
+
+
+
+
+/* Page Animation */
+
+.fade-in{
+
+  animation:fade .5s ease-in-out;
+
+}
+
+
+
+
+
+@keyframes fade{
+
+
+  from{
+
+    opacity:0;
+
+    transform:translateY(20px);
+
+  }
+
+
+  to{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+  }
+
+
+}
+
+
+
+
+
+
+/* Scrollbar */
+
+
+::-webkit-scrollbar{
+
+  width:8px;
+
+}
+
+
+
+
+::-webkit-scrollbar-thumb{
+
+
+  background:#2563eb;
+
+  border-radius:10px;
+
+
+}
